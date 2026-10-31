@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../cliente_api.php'; 
+require_once __DIR__ . '/../cliente_api.php';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,13 +18,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $datos = json_decode($respuesta, true);
 
+
     if ($codigo === 200) {
-        // Guardamos el token y el rol en la sesión de PHP
         $_SESSION['token'] = $datos['token'];
         $_SESSION['usuario'] = $datos['usuario']['nombre'];
         $_SESSION['rol'] = $datos['usuario']['rol'];
         
-        header('Location: /'); // Redirigir al inicio
+        header('Location: /');
         exit;
     } else {
         $error = $datos['mensaje'] ?? 'Error al iniciar sesión.';
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
 
-        <form method="POST" class="card p-4 shadow-sm bg-white">
+        <form method="POST" action="/login" class="card p-4 shadow-sm bg-white">
             <div class="mb-3">
                 <label class="form-label">Usuario</label>
                 <input type="text" name="username" class="form-control" required>
