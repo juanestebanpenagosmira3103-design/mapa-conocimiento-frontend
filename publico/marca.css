@@ -1,0 +1,22 @@
+:root {
+    --umv-verde: #1F5E4C;
+    --umv-grafito: #232323;
+    --umv-gris-claro: #F2F1EE;
+    --umv-blanco: #FFFFFF;
+}
+body {
+    background-color: var(--umv-gris-claro);
+    font-family: Arial, sans-serif;
+    color: var(--umv-grafito);
+}
+.navbar {
+    background-color: var(--umv-verde) !important;
+}
+.navbar-brand, .nav-link {
+    color: var(--umv-blanco) !important;
+    font-weight: bold;
+}
+.table thead {
+    background-color: var(--umv-verde);
+    color: var(--umv-blanco);
+}
