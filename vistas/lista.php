@@ -12,8 +12,18 @@ $resultado = obtenerProyectos();
 </head>
 <body>
     <nav class="navbar navbar-expand-lg mb-4">
-        <div class="container">
-            <a class="navbar-brand" href="/">Mapa de Conocimiento</a>
+        <div class="container d-flex justify-content-between">
+            <a class="navbar-brand text-white" href="/">Mapa de Conocimiento</a>
+            
+            <!-- INDICADOR DE SESIÓN -->
+            <?php if (isset($_SESSION['usuario'])): ?>
+                <span class="text-white">
+                    Bienvenido, <strong><?= htmlspecialchars($_SESSION['usuario']) ?></strong> 
+                    (<?= htmlspecialchars($_SESSION['rol']) ?>)
+                </span>
+            <?php else: ?>
+                <a href="/login" class="btn btn-sm btn-light">Iniciar Sesión</a>
+            <?php endif; ?>
         </div>
     </nav>
 

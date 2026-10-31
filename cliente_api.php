@@ -24,19 +24,33 @@ function obtenerProyectos(): array {
 function obtenerTiposProducto(): array {
     $ch = curl_init(API_URL . '/tipo_producto');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    
     $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+
+    if ($respuesta === false) {
+        return ['ok' => false, 'error' => 'El servicio no está disponible.'];
+    }
+
     $datos = json_decode($respuesta, true);
-    return ['ok' => $respuesta !== false, 'datos' => $datos['datos'] ?? []];
+    return ['ok' => $codigo === 200, 'datos' => $datos];
 }
 
-// 3. Crear Producto (V2)
+// 3. Crear Producto con Token (V3)
 function crearProducto(array $datos): array {
     $ch = curl_init(API_URL . '/producto');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, true);
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($datos));
-    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    
+    // MAGIA: Enviamos el token JWT en las cabeceras
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) {
+        $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    }
+    
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
     
     $respuesta = curl_exec($ch);
     $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);

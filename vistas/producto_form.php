@@ -5,7 +5,8 @@ $proyectos_res = obtenerProyectos();
 $tipos_res = obtenerTiposProducto();
 
 $proyectos = $proyectos_res['datos']['datos'] ?? [];
-$tipos = $tipos_res['datos'] ?? [];
+$tipos = $tipos_res['datos']['datos'] ?? []; 
+
 
 $mensaje = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -14,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'proyecto_id' => (int)$_POST['proyecto_id'],
         'tipo_producto_id' => (int)$_POST['tipo_producto_id']
     ]);
+
     
     if ($resultado['codigo'] === 201) {
         $mensaje = '<div class="alert alert-success">¡Producto creado con éxito!</div>';
