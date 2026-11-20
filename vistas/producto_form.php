@@ -1,12 +1,10 @@
 <?php
 require_once __DIR__ . '/../cliente_api.php';
 
-// 1. Verificamos si estamos editando (si viene un ID en la URL)
 $id = isset($_GET['id']) ? (int)$_GET['id'] : null;
 $producto_actual = null;
 
 if ($id) {
-    // Buscamos los datos actuales del producto
     $res = obtenerProductoPorId($id);
     if ($res['ok']) {
         $producto_actual = $res['datos'];
@@ -16,7 +14,6 @@ if ($id) {
     }
 }
 
-// 2. Traemos las listas para los <select>
 $proyectos = obtenerProyectos()['datos']['datos'] ?? [];
 $tipos = obtenerTiposProducto()['datos']['datos'] ?? [];
 
@@ -28,12 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'tipo_producto_id' => (int)$_POST['tipo_producto_id']
     ];
 
-    // Si hay ID, actualizamos. Si no, creamos.
     if ($id) {
         $resultado = actualizarProducto($id, $datos);
         if ($resultado['codigo'] === 200) {
             $mensaje = '<div class="alert alert-success">¡Producto actualizado con éxito!</div>';
-            $producto_actual = $datos; // Actualizamos los datos en pantalla
+            $producto_actual = $datos; 
         } else {
             $mensaje = '<div class="alert alert-danger">Error al actualizar.</div>';
         }
@@ -53,29 +49,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title><?= $id ? 'Editar' : 'Nuevo' ?> Producto</title>
+    <title><?= $id ? 'Editar' : 'Nuevo' ?> Producto - UMV</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/publico/marca.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg mb-4">
-        <div class="container d-flex justify-content-between">
-            <a class="navbar-brand text-white" href="/">Mapa de Conocimiento</a>
-            <div class="d-flex gap-2">
-                <a href="/productos" class="btn btn-sm btn-outline-light">Volver a Productos</a>
+    <nav class="navbar navbar-expand-lg mb-4" style="background-color: #1F5E4C;">
+        <div class="container-fluid d-flex justify-content-between flex-wrap gap-2">
+            <a class="navbar-brand text-white fw-bold" href="/">Mapa de Conocimiento</a>
+            
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="/" class="btn btn-sm btn-light">Proyectos</a>
+                <a href="/productos" class="btn btn-sm btn-light">Productos</a>
+                <a href="/lineas" class="btn btn-sm btn-light">Líneas</a>
+                <a href="/areas" class="btn btn-sm btn-light">Áreas Conoc.</a>
+                <a href="/areas_aplicacion" class="btn btn-sm btn-light">Áreas Aplic.</a>
+                <a href="/terminos" class="btn btn-sm btn-light">Términos</a>
+                <a href="/aliados" class="btn btn-sm btn-light">Aliados</a>
+                <a href="/ods" class="btn btn-sm btn-light">ODS</a>
+                <a href="/docentes" class="btn btn-sm btn-light">Docentes</a>
+                
+                <?php if (isset($_SESSION['usuario'])): ?>
+                    <span class="text-white ms-2 me-2 d-none d-md-inline">
+                        <strong><?= htmlspecialchars($_SESSION['usuario']) ?></strong> 
+                    </span>
+                    <a href="/logout" class="btn btn-sm btn-danger">Salir</a>
+                <?php endif; ?>
             </div>
         </div>
     </nav>
 
     <div class="container" style="max-width: 600px;">
-        <!-- El título cambia dinámicamente -->
         <h2><?= $id ? 'Editar Producto' : 'Registrar Nuevo Producto' ?></h2>
         <?= $mensaje ?>
         
         <form method="POST" class="card p-4 shadow-sm bg-white">
             <div class="mb-3">
                 <label class="form-label">Título del Producto</label>
-                <!-- Aquí mostramos el valor actual si estamos editando -->
                 <input type="text" name="titulo" class="form-control" value="<?= htmlspecialchars($producto_actual['titulo'] ?? '') ?>" required>
             </div>
 
@@ -84,7 +94,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <select name="proyecto_id" class="form-select" required>
                     <option value="">Seleccione un proyecto...</option>
                     <?php foreach ($proyectos as $p): ?>
-                        <!-- Marcamos la opción como 'selected' si coincide con el proyecto actual -->
                         <option value="<?= $p['id'] ?>" <?= (isset($producto_actual['proyecto_id']) && $producto_actual['proyecto_id'] == $p['id']) ? 'selected' : '' ?>>
                             <?= htmlspecialchars($p['titulo']) ?>
                         </option>
@@ -97,7 +106,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <select name="tipo_producto_id" class="form-select" required>
                     <option value="">Seleccione un tipo...</option>
                     <?php foreach ($tipos as $t): ?>
-                        <!-- Marcamos la opción como 'selected' si coincide con el tipo actual -->
                         <option value="<?= $t['id'] ?>" <?= (isset($producto_actual['tipo_producto_id']) && $producto_actual['tipo_producto_id'] == $t['id']) ? 'selected' : '' ?>>
                             <?= htmlspecialchars($t['nombre']) ?>
                         </option>
@@ -105,7 +113,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </select>
             </div>
 
-            <!-- El botón también cambia -->
             <button type="submit" class="btn btn-primary"><?= $id ? 'Actualizar Producto' : 'Guardar Producto' ?></button>
         </form>
     </div>

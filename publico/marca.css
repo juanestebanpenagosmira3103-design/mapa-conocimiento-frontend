@@ -20,3 +20,8 @@ body {
     background-color: var(--umv-verde);
     color: var(--umv-blanco);
 }
+
+/* Fija el ancho de la página para que no salte cuando hay scroll */
+html {
+    overflow-y: scroll;
+}
