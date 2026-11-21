@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
     <meta charset="UTF-8">
     <title>Usuarios - UMV</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="/publico/marca.css">
 </head>
 <body>
@@ -37,7 +38,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
         <div class="container-fluid d-flex justify-content-between flex-wrap gap-2">
             <a class="navbar-brand text-white fw-bold" href="/">Mapa de Conocimiento</a>
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <a href="/" class="btn btn-sm btn-light">Proyectos</a>
+                <a href="/" class="btn btn-sm btn-light"><i class="bi bi-house"></i> Proyectos</a>
+                <a href="/productos" class="btn btn-sm btn-light">Productos</a>
+                <a href="/lineas" class="btn btn-sm btn-light">Líneas</a>
+                <a href="/areas" class="btn btn-sm btn-light">Áreas Conoc.</a>
+                <a href="/areas_aplicacion" class="btn btn-sm btn-light">Áreas Aplic.</a>
+                <a href="/terminos" class="btn btn-sm btn-light">Términos</a>
+                <a href="/aliados" class="btn btn-sm btn-light">Aliados</a>
+                <a href="/docentes" class="btn btn-sm btn-light">Docentes</a>
+                <a href="/ods" class="btn btn-sm btn-light">ODS</a>
                 <a href="/roles" class="btn btn-sm btn-light">Roles</a>
                 <a href="/usuarios" class="btn btn-sm btn-light">Usuarios</a>
                 <?php if (isset($_SESSION['usuario'])): ?>
@@ -49,52 +58,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
     </nav>
 
     <div class="container">
-        <h2 class="mb-4">Gestión de Usuarios</h2>
+        <div class="mb-4">
+            <h2 class="fw-bold mb-1" style="color: #1F5E4C;">Gestión de Usuarios</h2>
+            <p class="text-muted">Administra el acceso al sistema y los roles de los usuarios.</p>
+        </div>
+
         <?= $mensaje ?>
 
         <div class="row">
-            <div class="col-md-7">
-                <table class="table table-bordered table-striped shadow-sm bg-white">
-                    <thead>
-                        <tr><th>ID</th><th>Username</th><th>Nombre</th><th>Email</th><th>Rol</th></tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($usuarios as $u): ?>
-                            <tr>
-                                <td><?= $u['id'] ?></td>
-                                <td><strong><?= htmlspecialchars($u['username']) ?></strong></td>
-                                <td><?= htmlspecialchars($u['nombre_completo']) ?></td>
-                                <td><?= htmlspecialchars($u['email']) ?></td>
-                                <td><span class="badge bg-info text-dark"><?= htmlspecialchars($u['rol'] ?? 'Sin rol') ?></span></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
+            <!-- Tabla de Usuarios -->
+            <div class="col-md-7 mb-4">
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold" style="color: #1F5E4C;">Usuarios Activos</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0">
+                            <thead style="background-color: #f2f1ee;">
+                                <tr>
+                                    <th class="ps-4">ID</th>
+                                    <th>Usuario</th>
+                                    <th>Nombre</th>
+                                    <th>Rol</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($usuarios as $u): ?>
+                                    <tr>
+                                        <td class="ps-4 align-middle"><?= $u['id'] ?></td>
+                                        <td class="align-middle"><strong><?= htmlspecialchars($u['username']) ?></strong></td>
+                                        <td class="align-middle"><?= htmlspecialchars($u['nombre_completo']) ?></td>
+                                        <td class="align-middle"><span class="badge bg-primary"><?= htmlspecialchars($u['rol'] ?? 'Sin rol') ?></span></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
             
-            <div class="col-md-5">
-                <div class="card shadow-sm bg-white">
-                    <div class="card-header bg-dark text-white">Crear Nuevo Usuario</div>
-                    <div class="card-body">
+            <!-- Formulario de Crear -->
+            <div class="col-md-5 mb-4">
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold" style="color: #1F5E4C;">Crear Nuevo Usuario</h5>
+                    </div>
+                    <div class="card-body bg-light">
                         <form method="POST">
-                            <div class="mb-2">
-                                <label class="form-label">Username</label>
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-semibold">Username</label>
                                 <input type="text" name="username" class="form-control" required>
                             </div>
-                            <div class="mb-2">
-                                <label class="form-label">Contraseña</label>
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-semibold">Contraseña</label>
                                 <input type="password" name="password" class="form-control" required>
                             </div>
-                            <div class="mb-2">
-                                <label class="form-label">Nombre Completo</label>
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-semibold">Nombre Completo</label>
                                 <input type="text" name="nombre_completo" class="form-control" required>
                             </div>
-                            <div class="mb-2">
-                                <label class="form-label">Email</label>
+                            <div class="mb-3">
+                                <label class="form-label text-muted fw-semibold">Email</label>
                                 <input type="email" name="email" class="form-control" required>
                             </div>
-                            <div class="mb-3">
-                                <label class="form-label">Rol</label>
+                            <div class="mb-4">
+                                <label class="form-label text-muted fw-semibold">Rol</label>
                                 <select name="rol_id" class="form-select" required>
                                     <option value="">Seleccione un rol...</option>
                                     <?php foreach ($roles as $r): ?>
@@ -102,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['username'])) {
                                     <?php endforeach; ?>
                                 </select>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100">Crear Usuario</button>
+                            <button type="submit" class="btn btn-primary w-100"><i class="bi bi-person-plus"></i> Crear Usuario</button>
                         </form>
                     </div>
                 </div>

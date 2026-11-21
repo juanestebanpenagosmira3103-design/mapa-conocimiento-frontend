@@ -25,3 +25,20 @@ body {
 html {
     overflow-y: scroll;
 }
+
+/* Estilo para el Dashboard */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Animación sutil al pasar el mouse por las tarjetas */
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+
+/* Color de fondo al pasar el mouse por las filas de la tabla */
+.table-hover tbody tr:hover {
+    background-color: #f2f1ee !important;
+    cursor: default;
+}
