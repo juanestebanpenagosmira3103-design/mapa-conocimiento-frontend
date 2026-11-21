@@ -269,3 +269,218 @@ function obtenerProyectoPorId(int $id): array {
     curl_close($ch);
     return ['ok' => $codigo === 200, 'datos' => json_decode($respuesta, true)];
 }
+
+function obtenerOdsDeProyecto(int $proyecto_id): array {
+    $ch = curl_init(API_URL . '/ods_proyecto?proyecto_id=' . $proyecto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarOdsAProyecto(int $proyecto_id, int $ods_id): bool {
+    $ch = curl_init(API_URL . '/ods_proyecto');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['proyecto_id' => $proyecto_id, 'ods_id' => $ods_id]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerAcDeProyecto(int $proyecto_id): array {
+    $ch = curl_init(API_URL . '/ac_proyecto?proyecto_id=' . $proyecto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarAcAProyecto(int $proyecto_id, int $ac_id): bool {
+    $ch = curl_init(API_URL . '/ac_proyecto');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['proyecto_id' => $proyecto_id, 'ac_id' => $ac_id]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerAaDeProyecto(int $proyecto_id): array {
+    $ch = curl_init(API_URL . '/aa_proyecto?proyecto_id=' . $proyecto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarAaAProyecto(int $proyecto_id, int $aa_id): bool {
+    $ch = curl_init(API_URL . '/aa_proyecto');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['proyecto_id' => $proyecto_id, 'aa_id' => $aa_id]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerLineasDeProyecto(int $proyecto_id): array {
+    $ch = curl_init(API_URL . '/proyecto_linea?proyecto_id=' . $proyecto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarLineaAProyecto(int $proyecto_id, int $linea_id): bool {
+    $ch = curl_init(API_URL . '/proyecto_linea');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['proyecto_id' => $proyecto_id, 'linea_id' => $linea_id]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerPalabrasClaveDeProyecto(int $proyecto_id): array {
+    $ch = curl_init(API_URL . '/palabras_clave?proyecto_id=' . $proyecto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarPalabraClaveAProyecto(int $proyecto_id, string $termino): bool {
+    $ch = curl_init(API_URL . '/palabras_clave');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['proyecto_id' => $proyecto_id, 'termino' => $termino]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerDocentesDeProyecto(int $proyecto_id): array {
+    $ch = curl_init(API_URL . '/desarrolla?proyecto_id=' . $proyecto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarDocenteAProyecto(int $proyecto_id, int $docente_cedula, string $rol, string $descripcion): bool {
+    $ch = curl_init(API_URL . '/desarrolla');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+        'proyecto_id' => $proyecto_id, 
+        'docente_cedula' => $docente_cedula,
+        'rol' => $rol,
+        'descripcion' => $descripcion
+    ]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerDocentesDeProducto(int $producto_id): array {
+    $ch = curl_init(API_URL . '/docente_producto?producto_id=' . $producto_id);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    curl_close($ch);
+    return json_decode($respuesta, true)['datos'] ?? [];
+}
+
+function agregarDocenteAProducto(int $producto_id, int $docente_cedula): bool {
+    $ch = curl_init(API_URL . '/docente_producto');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+        'producto_id' => $producto_id, 
+        'docente_cedula' => $docente_cedula
+    ]));
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $codigo === 200;
+}
+
+function obtenerRoles(): array {
+    $ch = curl_init(API_URL . '/rol');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return ['ok' => $codigo === 200 || $codigo === 204, 'datos' => json_decode($respuesta, true)];
+}
+
+function crearRol(array $datos): array {
+    $ch = curl_init(API_URL . '/rol');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($datos));
+    
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return ['codigo' => $codigo, 'datos' => json_decode($respuesta, true)];
+}
+
+function obtenerUsuarios(): array {
+    $ch = curl_init(API_URL . '/usuario');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return ['ok' => $codigo === 200, 'datos' => json_decode($respuesta, true)];
+}
+
+function crearUsuario(array $datos): array {
+    $ch = curl_init(API_URL . '/usuario');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($datos));
+    
+    $headers = ['Content-Type: application/json'];
+    if (isset($_SESSION['token'])) $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+    curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+    
+    $respuesta = curl_exec($ch);
+    $codigo = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return ['codigo' => $codigo, 'datos' => json_decode($respuesta, true)];
+}

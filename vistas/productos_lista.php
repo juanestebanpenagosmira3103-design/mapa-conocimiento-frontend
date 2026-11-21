@@ -23,9 +23,11 @@ $resultado = obtenerProductos($buscar);
                 <a href="/areas_aplicacion" class="btn btn-sm btn-light">Áreas Aplic.</a>
                 <a href="/terminos" class="btn btn-sm btn-light">Términos</a>
                 <a href="/aliados" class="btn btn-sm btn-light">Aliados</a>
-                <a href="/ods" class="btn btn-sm btn-light">ODS</a>
                 <a href="/docentes" class="btn btn-sm btn-light">Docentes</a>
-                
+                <a href="/ods" class="btn btn-sm btn-light">ODS</a>
+                <a href="/roles" class="btn btn-sm btn-light">Roles</a>
+                <a href="/usuarios" class="btn btn-sm btn-light">Usuarios</a>
+
                 <?php if (isset($_SESSION['usuario'])): ?>
                     <span class="text-white ms-2 me-2 d-none d-md-inline"><strong><?= htmlspecialchars($_SESSION['usuario']) ?></strong></span>
                     <a href="/logout" class="btn btn-sm btn-danger">Salir</a>
@@ -72,6 +74,8 @@ $resultado = obtenerProductos($buscar);
                                 <td><?= htmlspecialchars($p['proyecto_titulo']) ?></td>
                                 <td><?= htmlspecialchars($p['tipo_nombre']) ?></td>
                                 <td>
+                                    <!-- BOTONES DENTRO DEL BUCLE -->
+                                    <a href="/productos/detalle/<?= $p['id'] ?>" class="btn btn-sm btn-info text-white">Ver Detalle</a>
                                     <a href="/productos/editar/<?= $p['id'] ?>" class="btn btn-sm btn-warning text-white">Editar</a>
                                     <form method="POST" action="/productos/eliminar" class="d-inline" onsubmit="return confirm('¿Seguro que quieres eliminar este producto?');">
                                         <input type="hidden" name="id" value="<?= $p['id'] ?>">

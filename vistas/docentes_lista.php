@@ -26,7 +26,9 @@ $resultado = obtenerDocentes($buscar);
                 <a href="/docentes" class="btn btn-sm btn-light">Docentes</a> <!-- NUEVO -->
                 <a href="/ods" class="btn btn-sm btn-light">ODS</a>
                 <a href="/docentes" class="btn btn-sm btn-light">Docentes</a>
-                
+                <a href="/roles" class="btn btn-sm btn-light">Roles</a>
+                <a href="/usuarios" class="btn btn-sm btn-light">Usuarios</a>
+
                 <?php if (isset($_SESSION['usuario'])): ?>
                     <span class="text-white ms-2 me-2 d-none d-md-inline"><strong><?= htmlspecialchars($_SESSION['usuario']) ?></strong></span>
                     <a href="/logout" class="btn btn-sm btn-danger">Salir</a>
